@@ -15,7 +15,6 @@ import {
   Dumbbell,
   Calendar,
   ChevronRight,
-  ArrowLeft,
   ChevronDown,
   ChevronUp,
   Edit,
@@ -24,6 +23,7 @@ import {
 } from "lucide-react";
 import AdminLayout from "@/components/admin/AdminLayout";
 import ClientLink from "@/components/admin/ClientLink";
+import FeedbackReviewWorkspace from "@/components/coaching/FeedbackReviewWorkspace";
 import LightningRating from "@/components/coaching/LightningRating";
 import { format, parseISO } from "date-fns";
 import { it } from "date-fns/locale";
@@ -436,18 +436,11 @@ const AdminReportsPage = () => {
           ))}
         </div>
       ) : (
-        <div className="space-y-4">
-          <button
-            onClick={() => { setSelectedClientId(null); setClientPlans([]); }}
-            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Torna all'elenco clienti
-          </button>
-          <h2 className="text-lg font-display tracking-wider">
-            <ClientLink userId={selectedClientId}>{selectedClientName}</ClientLink>
-          </h2>
-
+        <FeedbackReviewWorkspace
+          key={selectedClientId}
+          clientName={<ClientLink userId={selectedClientId}>{selectedClientName}</ClientLink>}
+          onBack={() => { setSelectedClientId(null); setClientPlans([]); }}
+        >
           {loadingPlans ? (
             <div className="flex items-center justify-center py-12">
               <Loader2 className="w-8 h-8 animate-spin text-primary" />
@@ -484,16 +477,16 @@ const AdminReportsPage = () => {
                             <Collapsible key={exercise.id} open={isOpen} onOpenChange={() => toggleExercise(exercise.id)}>
                               <CollapsibleTrigger className="w-full">
                                 <div className="px-4 py-3 flex items-center justify-between hover:bg-muted/30 transition-colors cursor-pointer">
-                                  <div className="flex items-center gap-3 text-left">
+                                  <div className="flex min-w-0 items-center gap-3 text-left">
                                     <span className="w-7 h-7 rounded-full bg-primary/10 text-primary text-xs flex items-center justify-center font-medium flex-shrink-0">
                                       {idx + 1}
                                     </span>
-                                    <div>
-                                      <p className="font-medium text-sm whitespace-pre-wrap">{renderColoredText(exercise.name)}</p>
+                                    <div className="min-w-0">
+                                      <p className="font-medium text-sm whitespace-pre-wrap break-words">{renderColoredText(exercise.name)}</p>
                                       <p className="text-xs text-muted-foreground">{exercise.weeks.length} settimane valutate</p>
                                     </div>
                                   </div>
-                                  {isOpen ? <ChevronUp className="w-4 h-4 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 text-muted-foreground" />}
+                                  {isOpen ? <ChevronUp className="w-4 h-4 shrink-0 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 shrink-0 text-muted-foreground" />}
                                 </div>
                               </CollapsibleTrigger>
                               <CollapsibleContent>
@@ -531,7 +524,7 @@ const AdminReportsPage = () => {
                                             <span className="font-display text-primary tabular-nums whitespace-nowrap pt-0.5">
                                               Sett. {week.week_number}
                                             </span>
-                                            <p className="flex-1 text-foreground/90 break-words">
+                                            <p className="min-w-0 flex-1 text-foreground/90 break-words">
                                               {week.client_notes || <span className="text-muted-foreground italic">Nessun commento</span>}
                                             </p>
                                             <div className="flex items-center gap-2 flex-shrink-0">
@@ -568,7 +561,7 @@ const AdminReportsPage = () => {
               </Card>
             ))
           )}
-        </div>
+        </FeedbackReviewWorkspace>
       )}
     </AdminLayout>
   );
