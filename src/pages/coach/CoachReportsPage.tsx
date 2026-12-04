@@ -11,11 +11,11 @@ import {
   Search,
   Dumbbell,
   ChevronRight,
-  ArrowLeft,
   ChevronDown,
   ChevronUp
 } from "lucide-react";
 import CoachLayout from "@/components/coach/CoachLayout";
+import FeedbackReviewWorkspace from "@/components/coaching/FeedbackReviewWorkspace";
 import LightningRating from "@/components/coaching/LightningRating";
 import { format, parseISO } from "date-fns";
 import { it } from "date-fns/locale";
@@ -318,13 +318,11 @@ const CoachReportsPage = () => {
           ))}
         </div>
       ) : (
-        <div className="space-y-4">
-          <button onClick={() => { setSelectedClientId(null); setClientPlans([]); }}
-            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
-            <ArrowLeft className="w-4 h-4" /> Torna all'elenco clienti
-          </button>
-          <h2 className="text-lg font-display tracking-wider">{selectedClientName}</h2>
-
+        <FeedbackReviewWorkspace
+          key={selectedClientId}
+          clientName={selectedClientName}
+          onBack={() => { setSelectedClientId(null); setClientPlans([]); }}
+        >
           {loadingPlans ? (
             <div className="flex items-center justify-center py-12">
               <Loader2 className="w-8 h-8 animate-spin text-primary" />
@@ -357,14 +355,14 @@ const CoachReportsPage = () => {
                             <Collapsible key={exercise.id} open={isOpen} onOpenChange={() => toggleExercise(exercise.id)}>
                               <CollapsibleTrigger className="w-full">
                                 <div className="px-4 py-3 flex items-center justify-between hover:bg-muted/30 transition-colors cursor-pointer">
-                                  <div className="flex items-center gap-3 text-left">
+                                  <div className="flex min-w-0 items-center gap-3 text-left">
                                     <span className="w-7 h-7 rounded-full bg-primary/10 text-primary text-xs flex items-center justify-center font-medium flex-shrink-0">{idx + 1}</span>
-                                    <div>
-                                      <p className="font-medium text-sm whitespace-pre-wrap"><ColoredKeywordText text={exercise.name} /></p>
+                                    <div className="min-w-0">
+                                      <p className="font-medium text-sm whitespace-pre-wrap break-words"><ColoredKeywordText text={exercise.name} /></p>
                                       <p className="text-xs text-muted-foreground">{exercise.weeks.length} settimane valutate</p>
                                     </div>
                                   </div>
-                                  {isOpen ? <ChevronUp className="w-4 h-4 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 text-muted-foreground" />}
+                                  {isOpen ? <ChevronUp className="w-4 h-4 shrink-0 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 shrink-0 text-muted-foreground" />}
                                 </div>
                               </CollapsibleTrigger>
                               <CollapsibleContent>
@@ -381,7 +379,7 @@ const CoachReportsPage = () => {
                                         <div className="mb-2"><LightningRating value={week.difficulty_rating} readonly size="sm" /></div>
                                       )}
                                       {week.client_notes && (
-                                        <p className="text-sm bg-background rounded-lg p-2 border border-border">{week.client_notes}</p>
+                                        <p className="break-words text-sm bg-background rounded-lg p-2 border border-border">{week.client_notes}</p>
                                       )}
                                     </div>
                                   ))}
@@ -397,7 +395,7 @@ const CoachReportsPage = () => {
               </Card>
             ))
           )}
-        </div>
+        </FeedbackReviewWorkspace>
       )}
     </CoachLayout>
   );
