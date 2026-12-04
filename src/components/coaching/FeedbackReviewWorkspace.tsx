@@ -22,8 +22,8 @@ export default function FeedbackReviewWorkspace({ clientName, onBack, children }
   }, [notesOpen]);
 
   return (
-    <div className="space-y-3">
-      <div className="flex min-h-10 items-center justify-between gap-2 bg-background sm:sticky sm:top-0 sm:z-10">
+    <div className="flex flex-col gap-3 sm:h-full sm:min-h-0">
+      <div className="flex min-h-10 shrink-0 items-center justify-between gap-2 bg-background">
         <button
           type="button"
           onClick={onBack}
@@ -47,7 +47,7 @@ export default function FeedbackReviewWorkspace({ clientName, onBack, children }
 
       <ResizablePanelGroup
         direction="horizontal"
-        className="max-sm:!flex-col"
+        className="max-sm:!flex-col sm:min-h-0 sm:flex-1"
         style={{ height: "auto", overflow: "visible" }}
         onLayout={layout => {
           if (layout.length === 2) notesSize.current = layout[1];
@@ -61,7 +61,7 @@ export default function FeedbackReviewWorkspace({ clientName, onBack, children }
           style={{ overflow: "visible" }}
           className="min-w-0 max-sm:!flex-[0_0_auto]"
         >
-          <div className={notesOpen ? "space-y-4 sm:pr-3" : "space-y-4"}>
+          <div className={`space-y-4 sm:h-full sm:overflow-y-auto${notesOpen ? " sm:pr-3" : ""}`}>
             <h2 className="break-words font-display text-lg tracking-wider">{clientName}</h2>
             {children}
           </div>
@@ -83,8 +83,8 @@ export default function FeedbackReviewWorkspace({ clientName, onBack, children }
               style={{ overflow: "visible" }}
               className="min-w-0 max-sm:order-first max-sm:!flex-[0_0_auto] max-sm:pb-3 sm:pl-3"
             >
-              <aside id={notesId} className="space-y-2 rounded-lg border bg-card p-3 sm:sticky sm:top-12">
-                <label htmlFor={`${notesId}-text`} className="block text-sm font-medium text-card-foreground">Appunti</label>
+              <aside id={notesId} className="flex min-h-0 flex-col gap-2 rounded-lg border bg-card p-3 sm:h-full">
+                <label htmlFor={`${notesId}-text`} className="shrink-0 text-sm font-medium text-card-foreground">Appunti</label>
                 <Textarea
                   id={`${notesId}-text`}
                   ref={textarea}
@@ -93,9 +93,9 @@ export default function FeedbackReviewWorkspace({ clientName, onBack, children }
                   aria-describedby={`${notesId}-help`}
                   autoComplete="off"
                   placeholder="Scrivi un appunto…"
-                  className="min-h-36 resize-y text-base sm:min-h-64 sm:text-sm"
+                  className="min-h-[max(9rem,35dvh)] resize-y text-base sm:min-h-0 sm:flex-1 sm:resize-none sm:text-sm"
                 />
-                <p id={`${notesId}-help`} className="text-xs text-muted-foreground">
+                <p id={`${notesId}-help`} className="shrink-0 text-xs text-muted-foreground">
                   Si svuotano quando esci dal feedback.
                 </p>
               </aside>
